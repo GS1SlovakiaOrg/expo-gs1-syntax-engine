@@ -33,7 +33,7 @@
   "license": "MIT",
   "homepage": "https://github.com/GS1SlovakiaOrg/expo-gs1-syntax-engine#readme",
   "dependencies": {
-    "react": "19.2.3"
+    "react": "*"
   },
   "devDependencies": {
     "@babel/core": "^7.26.0",
