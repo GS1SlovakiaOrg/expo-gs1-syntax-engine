@@ -710,6 +710,7 @@ export class GS1Engine {
       const hasError = errMarkup !== null && errMarkup !== '';
       const customDataFormats = { hri: [''], aiDataPairs: {} as AIDataPairs, aiOrder: [''] };
       customDataFormats.hri = this.nativeInstance.getHRI();
+      const dlUri = (this.getValidationEnabled(GS1Engine.validation.RequisiteAIs) === true)? this.nativeInstance.getDLuri(stem) : 'Cannot create a DL URI without a primary key AI.';
 
       for (let index = 0; index < customDataFormats.hri.length; index++) {
         const item = customDataFormats.hri[index];
@@ -728,7 +729,7 @@ export class GS1Engine {
         dataStr: this.nativeInstance.getDataStr(),
         aiDataStr: this.nativeInstance.getAIdataStr(),
         hri: customDataFormats.hri,
-        dlUri: this.nativeInstance.getDLuri(stem),
+        dlUri: dlUri,
         aiDataPairs: customDataFormats.aiDataPairs,
         aiOrder: customDataFormats.aiOrder,
         symbology: (isScannedData === true) ? this.sym : null,
