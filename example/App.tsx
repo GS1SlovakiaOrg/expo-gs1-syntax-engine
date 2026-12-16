@@ -9,7 +9,8 @@ async function initGS1Encoder(): Promise<GS1Engine> {
 
   // Configuring an instance using get/set properties
   gs1encoder.permitUnknownAIs = true;
-  gs1encoder.setValidationEnabled(GS1Engine.validation.RequisiteAIs, true);
+  // gs1encoder.setValidationEnabled(GS1Engine.validation.RequisiteAIs, true);
+  gs1encoder.setValidationEnabled(GS1Engine.validation.RequisiteAIs, false);
   gs1encoder.includeDataTitlesInHRI = true;
   gs1encoder.permitZeroSuppressedGTINinDLuris = false;
 
@@ -190,8 +191,12 @@ export default function App() {
     // const complexData = encoder.getEngineResultData();
     // console.log(complexData);
 
-    // Data displayed in View
-    const result = encoder.processBarcode(']d2010858000000000910ABC123\u001D99XYZ');
+    // // Data displayed in View
+    // const result = encoder.processBarcode(']d2010858000000000910ABC123\u001D99XYZ');
+    // setScanResult(result);
+
+    // Test disabling setValidationEnabled
+    const result = encoder.processBarcode(']d20218580000016502379\u001D99XYZ');
     setScanResult(result);
   };
 
