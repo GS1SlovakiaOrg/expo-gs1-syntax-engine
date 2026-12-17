@@ -9,8 +9,8 @@ android/
 ├── build.gradle                       # knižnica + CMake externý build
 ├── src/main/
 │   ├── AndroidManifest.xml
+│   ├── CMakeLists.txt                 # build libgs1encoders.so (umiestnený tu kvôli relatívnym cestám k c-lib)
 │   ├── cpp/
-│   │   ├── CMakeLists.txt             # build libgs1encoders.so
 │   │   └── gs1encoders_wrap.c         # JNI most (C ↔ Java)
 │   ├── c-lib/                         # GS1 Barcode Syntax Engine (C zdroje)
 │   │   ├── gs1encoders.c / .h / .hpp  # verejné C API
@@ -193,26 +193,42 @@ Musia presne zodpovedať C enumom `gs1_encoder_symbologies` a `gs1_encoder_valid
 
 ### CMake build
 
-`android/src/main/cpp/CMakeLists.txt`:
+`android/src/main/CMakeLists.txt` (zámerne v `src/main/`, aby `c-lib/` ležal vnútri CMake source tree a cesty k objektovým súborom zostali relatívne – inak na Windows v hlbokom `node_modules` prekročia `MAX_PATH`):
 
 ```cmake
-cmake_minimum_required (VERSION 3.22)
-project (gs1encoders)
+cmake_minimum_required(VERSION 3.22)
+project(gs1encoders LANGUAGES C)
 
-file(GLOB LIB_SOURCE_FILES
-  ../c-lib/ai.c
-  ../c-lib/dl.c
-  ../c-lib/scandata.c
-  ../c-lib/syn.c
-  ../c-lib/gs1encoders.c
-  ../c-lib/syntax/gs1syntaxdictionary.c
-  ../c-lib/syntax/lint_*.c
+set(GS1_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/c-lib")
+set(GS1_WRAPPER_DIR "${CMAKE_CURRENT_LIST_DIR}/cpp")
+
+file(GLOB GS1_LINT_SOURCES CONFIGURE_DEPENDS
+  "${GS1_SOURCE_DIR}/syntax/lint_*.c"
 )
 
-add_compile_definitions(GS1_LINTER_ERR_STR_EN)
+set(GS1_SOURCES
+  "${GS1_SOURCE_DIR}/ai.c"
+  "${GS1_SOURCE_DIR}/dl.c"
+  "${GS1_SOURCE_DIR}/scandata.c"
+  "${GS1_SOURCE_DIR}/syn.c"
+  "${GS1_SOURCE_DIR}/gs1encoders.c"
+  "${GS1_SOURCE_DIR}/syntax/gs1syntaxdictionary.c"
+  ${GS1_LINT_SOURCES}
+)
 
-add_library(gs1encoders SHARED ${LIB_SOURCE_FILES} gs1encoders_wrap.c)
-target_include_directories(gs1encoders PRIVATE gs1encoders ../c-lib)
+add_library(gs1encoders SHARED
+  ${GS1_SOURCES}
+  "${GS1_WRAPPER_DIR}/gs1encoders_wrap.c"
+)
+
+target_include_directories(gs1encoders PRIVATE
+  "${GS1_SOURCE_DIR}"
+  "${GS1_WRAPPER_DIR}"
+)
+
+target_compile_definitions(gs1encoders PRIVATE
+  GS1_LINTER_ERR_STR_EN
+)
 ```
 
 | Voľba | Význam |

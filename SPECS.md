@@ -79,7 +79,7 @@ flowchart TB
 | TypeScript | `src/index.ts` (trieda `GS1Engine`), `src/ExpoGs1SyntaxEngine.types.ts`, `src/ExpoGs1SyntaxEngineModule.ts`, `src/ExpoGs1SyntaxEngineModule.web.ts` |
 | Kotlin | `android/src/main/java/expo/modules/gs1syntaxengine/ExpoGs1SyntaxEngineModule.kt` |
 | Java | `.../GS1Encoder.java`, `GS1Encoder{General,Parameter,ScanData,DigitalLink}Exception.java` |
-| C (JNI) | `android/src/main/cpp/gs1encoders_wrap.c`, `CMakeLists.txt` |
+| C (JNI) | `android/src/main/cpp/gs1encoders_wrap.c`, `android/src/main/CMakeLists.txt` |
 | C (engine) | `android/src/main/c-lib/` (`gs1encoders.c`, `ai.c`, `dl.c`, `scandata.c`, `syn.c`, `syntax/*`) |
 
 **Preklad:** `init()` je jediná `AsyncFunction`; všetky ostatné funkcie sú synchronné `Function` volania cez bridge.

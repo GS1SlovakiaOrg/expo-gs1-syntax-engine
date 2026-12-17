@@ -1,6 +1,10 @@
 # Changelog
 
 ## vxxx
+- fix Android CMake build in deep `node_modules` paths
+    - moved `CMakeLists.txt` from `android/src/main/cpp/` to `android/src/main/`
+    - object file paths are now relative, fixing Windows `MAX_PATH` ninja failure
+    - no public API changes
 
 ## v0.1.7
 - add aiDataPairs type to exported types

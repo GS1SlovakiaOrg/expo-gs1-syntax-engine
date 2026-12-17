@@ -96,7 +96,7 @@ android {
   namespace "expo.modules.gs1syntaxengine"
   externalNativeBuild {
     cmake {
-      path file('src/main/cpp/CMakeLists.txt')
+      path file('src/main/CMakeLists.txt')
     }
   }
 }
