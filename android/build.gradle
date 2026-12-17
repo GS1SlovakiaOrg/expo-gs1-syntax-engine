@@ -4,13 +4,13 @@ plugins {
 }
 
 group = 'expo.modules.gs1syntaxengine'
-version = '0.1.0'
+version = '0.1.11'
 
 android {
   namespace "expo.modules.gs1syntaxengine"
   defaultConfig {
     versionCode 1
-    versionName "0.1.0"
+    versionName "0.1.11"
   }
   lintOptions {
     abortOnError false
